@@ -1,0 +1,75 @@
+// ItemRules config. Same values as config.json, with comments. Comments are allowed in config.json too.
+// Reload after editing with ItemRules.Reload (admin console or RCON).
+{
+  "General": {
+    // true: change the item classes when the game mode starts, before the world is set up.
+    // false: wait for the first second after the map is up. Use false if the server has trouble starting.
+    "ApplyBeforeWorldLoad": true,
+    // 0 = off. Otherwise look at every listed class again on this many seconds. A class the game unloaded
+    // and loaded again comes back with its own values; it then gets its rule again (logged with Verbose on).
+    "VerifySeconds": 60,
+    // false: the log gets only summaries (rules applied, classes found, timings), warnings and errors.
+    // true: also every rule and class with its values, classes the game reloaded, and Status output.
+    "Verbose": false
+  },
+  // Rules for every item class of one equipment type. Type is one of: Hat, Shirt, Pants, Boots, Gloves,
+  // DinoSaddle, Trophy, Costume, Shield, Weapon, Snapshot, Pet, Cart, Gear.
+  //   DurabilityLossMultiplier  as below; 0 = never wears.
+  // Classes are found a few seconds after the map is up, and later ones when an item of theirs is equipped.
+  // A class with its own DurabilityLossMultiplier under Items keeps that value.
+  "EquipmentTypes": [
+    { "Type": "DinoSaddle", "DurabilityLossMultiplier": 0 }
+  ],
+  // One entry per item class. "Item" is the item's blueprint path (Blueprint'/Game/.../Name.Name').
+  //   WeightMultiplier          multiplies the class's base weight: 0.2 = a fifth of the weight, 1 = unchanged,
+  //                             2 = twice as heavy. Leave it out to keep the weight.
+  //                             For a custom food or drink recipe it covers the ingredients' weight too.
+  //   DurabilityLossMultiplier  multiplies how fast the item loses durability: 0.25 = a quarter of the wear,
+  //                             0 = never wears, 1 = unchanged. Leave it out to keep the wear.
+  //   ArmorMultiplier           multiplies the class's armor: 5 = five times the armor.
+  //   MaxDurabilityMultiplier   multiplies the class's maximum durability: 2 = twice the durability (+100 %).
+  //                             Both reach new items right away and items already in the save after a restart.
+  //                             The client's tooltip keeps showing the stock values; the server uses these.
+  // Both take 0 to 100. A class that isn't on this map (a mod that isn't loaded) is skipped and reported by
+  // ItemRules.Status.
+  "Items": [
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_BlackPearl.PrimalItemResource_BlackPearl'", "WeightMultiplier": 0.05 },
+    { "Item": "Blueprint'/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_ScrapMetal.PrimalItemResource_ScrapMetal'", "WeightMultiplier": 0.2 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Metal.PrimalItemResource_Metal'", "WeightMultiplier": 0.2 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Wool.PrimalItemResource_Wool'", "WeightMultiplier": 0.2 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_MetalIngot.PrimalItemResource_MetalIngot'", "WeightMultiplier": 0.5 },
+    { "Item": "Blueprint'/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_ScrapMetalIngot.PrimalItemResource_ScrapMetalIngot'", "WeightMultiplier": 0.5 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_WaterJarCraftable.PrimalItemConsumable_WaterJarCraftable'", "WeightMultiplier": 0.25 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Crystal.PrimalItemResource_Crystal'", "WeightMultiplier": 0.2 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Horn.PrimalItemResource_Horn'", "WeightMultiplier": 0.37 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_SweetVeggieCake.PrimalItemConsumable_SweetVeggieCake'", "WeightMultiplier": 0.17 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Stone.PrimalItemResource_Stone'", "WeightMultiplier": 0.5 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Wood.PrimalItemResource_Wood'", "WeightMultiplier": 0.5 },
+    { "Item": "Blueprint'/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_FungalWood.PrimalItemResource_FungalWood'", "WeightMultiplier": 0.25 },
+    { "Item": "Blueprint'/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_ElementOre.PrimalItemResource_ElementOre'", "WeightMultiplier": 0.25 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Pelt.PrimalItemResource_Pelt'", "WeightMultiplier": 0.2 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_PeltOrHair.PrimalItemResource_PeltOrHair'", "WeightMultiplier": 0.2 },
+    { "Item": "Blueprint'/Game/ScorchedEarth/WeaponPlantSpeciesY/PrimalItemStructure_PlantSpeciesYTrap.PrimalItemStructure_PlantSpeciesYTrap'", "WeightMultiplier": 0.25 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Oil.PrimalItemResource_Oil'", "WeightMultiplier": 0.5 },
+    { "Item": "Blueprint'/Game/PrimalEarth/Dinos/Tusoteuthis/PrimalItemResource_SquidOil.PrimalItemResource_SquidOil'", "WeightMultiplier": 0.5 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Polymer_Organic.PrimalItemResource_Polymer_Organic'", "WeightMultiplier": 0.5 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Obsidian.PrimalItemResource_Obsidian'", "WeightMultiplier": 0.5 },
+    { "Item": "Blueprint'/Game/Genesis/Dinos/SpaceWhale/PrimalItemResource_Ambergris.PrimalItemResource_Ambergris'", "WeightMultiplier": 0.02 },
+    { "Item": "Blueprint'/Game/Genesis2/Weapons/NetAmmo/PrimalItemAmmo_ArrowNet.PrimalItemAmmo_ArrowNet'", "WeightMultiplier": 0.5 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_BeerJar.PrimalItemConsumable_BeerJar'", "WeightMultiplier": 0.125 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemCustomFoodRecipe_Type1.PrimalItemCustomFoodRecipe_Type1'", "WeightMultiplier": 0.1 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemCustomFoodRecipe_Type2.PrimalItemCustomFoodRecipe_Type2'", "WeightMultiplier": 0.1 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemCustomFoodRecipe_Type3.PrimalItemCustomFoodRecipe_Type3'", "WeightMultiplier": 0.1 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemCustomDrinkRecipe_Type1.PrimalItemCustomDrinkRecipe_Type1'", "WeightMultiplier": 0.1 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemCustomDrinkRecipe_Type2.PrimalItemCustomDrinkRecipe_Type2'", "WeightMultiplier": 0.1 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ElementShard.PrimalItemResource_ElementShard'", "WeightMultiplier": 0.2 },
+    { "Item": "Blueprint'/Game/Aberration/WeaponPlantSpeciesZ/PrimalItem_PlantSpeciesZ_Grenade.PrimalItem_PlantSpeciesZ_Grenade'", "WeightMultiplier": 0.1 },
+    { "Item": "Blueprint'/Game/LostColony/Weapons/FabricatedCrossbow/PrimalItem_WeaponCrossbow_Fab.PrimalItem_WeaponCrossbow_Fab'", "DurabilityLossMultiplier": 0.2 },
+    { "Item": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Weapons/PrimalItem_WeaponMachinedSniper.PrimalItem_WeaponMachinedSniper'", "DurabilityLossMultiplier": 0.2 },
+    { "Item": "Blueprint'/TheSunkenWorldAdditions/Assets/Armour/Seascale/PrimalItemArmor_SeaScaleBoots.PrimalItemArmor_SeaScaleBoots'", "DurabilityLossMultiplier": 0.25, "ArmorMultiplier": 5, "MaxDurabilityMultiplier": 2 },
+    { "Item": "Blueprint'/TheSunkenWorldAdditions/Assets/Armour/Seascale/PrimalItemArmor_SeaScaleHelmet.PrimalItemArmor_SeaScaleHelmet'", "DurabilityLossMultiplier": 0.25, "ArmorMultiplier": 5, "MaxDurabilityMultiplier": 2 },
+    { "Item": "Blueprint'/TheSunkenWorldAdditions/Assets/Armour/Seascale/PrimalItemArmor_SeaScaleGloves.PrimalItemArmor_SeaScaleGloves'", "DurabilityLossMultiplier": 0.25, "ArmorMultiplier": 5, "MaxDurabilityMultiplier": 2 },
+    { "Item": "Blueprint'/TheSunkenWorldAdditions/Assets/Armour/Seascale/PrimalItemArmor_SeaScalePants.PrimalItemArmor_SeaScalePants'", "DurabilityLossMultiplier": 0.25, "ArmorMultiplier": 5, "MaxDurabilityMultiplier": 2 },
+    { "Item": "Blueprint'/TheSunkenWorldAdditions/Assets/Armour/Seascale/PrimalItemArmor_SeaScaleShirt.PrimalItemArmor_SeaScaleShirt'", "DurabilityLossMultiplier": 0.25, "ArmorMultiplier": 5, "MaxDurabilityMultiplier": 2 }
+  ]
+}

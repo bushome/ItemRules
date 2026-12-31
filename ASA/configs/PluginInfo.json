@@ -1,0 +1,7 @@
+{
+  "FullName": "Item Rules",
+  "Description": "Changes weight and durability loss per item class, applied once to the class instead of to every item as it moves",
+  "Version": 1.4,
+  "MinApiVersion": 2.11,
+  "Dependencies": []
+}
